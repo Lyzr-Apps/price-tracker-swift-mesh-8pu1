@@ -1,0 +1,48 @@
+{
+  "agent_name": "Price Monitor Agent",
+  "agent_id": "6998ad37367af243ce7162a1",
+  "description": "Checks all active tracked product URLs for current prices, compares against each item's stored price and target threshold, and flags items with meaningful price drops or active sales. Outputs a list of deal alerts.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "checked_at": "string",
+    "total_items_checked": "number",
+    "alerts": [
+      {
+        "product_url": "string",
+        "product_name": "string",
+        "previous_price": "number",
+        "current_price": "number",
+        "target_price": "number",
+        "price_change": "number",
+        "price_change_percentage": "number",
+        "is_below_target": "boolean",
+        "is_on_sale": "boolean",
+        "should_alert": "boolean",
+        "alert_reason": "string"
+      }
+    ],
+    "summary": "string"
+  },
+  "example_response": {
+    "checked_at": "sample string",
+    "total_items_checked": 0,
+    "alerts": [
+      {
+        "product_url": "sample string",
+        "product_name": "sample string",
+        "previous_price": 0,
+        "current_price": 0,
+        "target_price": 0,
+        "price_change": 0,
+        "price_change_percentage": 0,
+        "is_below_target": false,
+        "is_on_sale": false,
+        "should_alert": false,
+        "alert_reason": "sample string"
+      }
+    ],
+    "summary": "sample string"
+  }
+}

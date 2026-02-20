@@ -1,0 +1,47 @@
+{
+  "agent_id": "6998ad37367af243ce71629f",
+  "agent_name": "Product Parser Agent",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "product_name": { "type": "string" },
+      "current_price": { "type": "number" },
+      "original_price": { "type": "number" },
+      "currency": { "type": "string" },
+      "image_url": { "type": "string" },
+      "retailer": { "type": "string" },
+      "is_on_sale": { "type": "boolean" },
+      "discount_percentage": { "type": "number" },
+      "product_url": { "type": "string" },
+      "category": { "type": "string" }
+    },
+    "required": [
+      "product_name",
+      "current_price",
+      "original_price",
+      "currency",
+      "image_url",
+      "retailer",
+      "is_on_sale",
+      "discount_percentage",
+      "product_url",
+      "category"
+    ],
+    "additionalProperties": false
+  },
+  "sample_response": {
+    "product_name": "Nike Air Max 90 Essential",
+    "current_price": 89.97,
+    "original_price": 129.99,
+    "currency": "USD",
+    "image_url": "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/airmax90.jpg",
+    "retailer": "Nike",
+    "is_on_sale": true,
+    "discount_percentage": 31,
+    "product_url": "https://www.nike.com/t/air-max-90-mens-shoes-abc123",
+    "category": "Shoes"
+  }
+}

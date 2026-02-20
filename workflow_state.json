@@ -1,0 +1,38 @@
+{
+  "app_name": "PriceHawk AI Deal Tracker",
+  "created_at": "2026-02-20T18:51:42Z",
+  "agents": {
+    "product_parser_agent": {
+      "agent_id": "6998ad37367af243ce71629f",
+      "name": "Product Parser Agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "agent_type": "json",
+      "trigger": "user_input"
+    },
+    "price_monitor_agent": {
+      "agent_id": "6998ad37367af243ce7162a1",
+      "name": "Price Monitor Agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "agent_type": "json",
+      "trigger": "scheduled"
+    }
+  },
+  "schedules": {
+    "price_monitor_schedule": {
+      "schedule_id": "6998ad3e399dfadeac37d304",
+      "agent_id": "6998ad37367af243ce7162a1",
+      "cron_expression": "0 */6 * * *",
+      "timezone": "America/New_York",
+      "is_active": true,
+      "next_run_time": "2026-02-20T18:00:00-05:00"
+    }
+  },
+  "rag_ids": {},
+  "workflow_structure": {
+    "input_node": "product_parser_agent",
+    "product_parser_agent": "output_node",
+    "price_monitor_agent": "standalone_scheduled"
+  }
+}

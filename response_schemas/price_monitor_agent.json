@@ -1,0 +1,88 @@
+{
+  "agent_id": "6998ad37367af243ce7162a1",
+  "agent_name": "Price Monitor Agent",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "checked_at": { "type": "string" },
+      "total_items_checked": { "type": "number" },
+      "alerts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "product_url": { "type": "string" },
+            "product_name": { "type": "string" },
+            "previous_price": { "type": "number" },
+            "current_price": { "type": "number" },
+            "target_price": { "type": "number" },
+            "price_change": { "type": "number" },
+            "price_change_percentage": { "type": "number" },
+            "is_below_target": { "type": "boolean" },
+            "is_on_sale": { "type": "boolean" },
+            "should_alert": { "type": "boolean" },
+            "alert_reason": { "type": "string" }
+          },
+          "required": [
+            "product_url",
+            "product_name",
+            "previous_price",
+            "current_price",
+            "target_price",
+            "price_change",
+            "price_change_percentage",
+            "is_below_target",
+            "is_on_sale",
+            "should_alert",
+            "alert_reason"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "summary": { "type": "string" }
+    },
+    "required": [
+      "checked_at",
+      "total_items_checked",
+      "alerts",
+      "summary"
+    ],
+    "additionalProperties": false
+  },
+  "sample_response": {
+    "checked_at": "2026-02-20T18:00:00Z",
+    "total_items_checked": 3,
+    "alerts": [
+      {
+        "product_url": "https://www.nike.com/t/air-max-90-mens-shoes-abc123",
+        "product_name": "Nike Air Max 90 Essential",
+        "previous_price": 129.99,
+        "current_price": 89.97,
+        "target_price": 100.00,
+        "price_change": -40.02,
+        "price_change_percentage": -30.79,
+        "is_below_target": true,
+        "is_on_sale": true,
+        "should_alert": true,
+        "alert_reason": "Price dropped 30.8% and is below your target of $100.00"
+      },
+      {
+        "product_url": "https://www.zara.com/us/en/oversized-blazer-p04661050.html",
+        "product_name": "Zara Oversized Blazer",
+        "previous_price": 89.90,
+        "current_price": 89.90,
+        "target_price": 70.00,
+        "price_change": 0,
+        "price_change_percentage": 0,
+        "is_below_target": false,
+        "is_on_sale": false,
+        "should_alert": false,
+        "alert_reason": "No price change detected"
+      }
+    ],
+    "summary": "Checked 3 items. 1 alert: Nike Air Max 90 dropped 30.8% to $89.97 (below your $100.00 target). 2 items unchanged."
+  }
+}

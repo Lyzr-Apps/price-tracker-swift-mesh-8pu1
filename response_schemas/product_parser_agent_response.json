@@ -1,0 +1,32 @@
+{
+  "agent_name": "Product Parser Agent",
+  "agent_id": "6998ad37367af243ce71629f",
+  "description": "Accepts a product URL, visits the page, extracts product name, current price, image URL, retailer name, and sale status. Returns structured product data to be saved to the user's wishlist.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "product_name": "string",
+    "current_price": "number",
+    "original_price": "number",
+    "currency": "string",
+    "image_url": "string",
+    "retailer": "string",
+    "is_on_sale": "boolean",
+    "discount_percentage": "number",
+    "product_url": "string",
+    "category": "string"
+  },
+  "example_response": {
+    "product_name": "sample string",
+    "current_price": 0,
+    "original_price": 0,
+    "currency": "sample string",
+    "image_url": "sample string",
+    "retailer": "sample string",
+    "is_on_sale": false,
+    "discount_percentage": 0,
+    "product_url": "sample string",
+    "category": "sample string"
+  }
+}

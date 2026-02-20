@@ -1,0 +1,84 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Product URL Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "product_parser_agent",
+        "type": "Agent",
+        "label": "Product Parser Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6998ad37367af243ce71629f"
+      },
+      {
+        "id": "price_monitor_agent",
+        "type": "Agent",
+        "label": "Price Monitor Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6998ad37367af243ce7162a1"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Tracking Results",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "product_parser_agent"
+      },
+      {
+        "source": "product_parser_agent",
+        "target": "output_node"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "6998ad37367af243ce71629f",
+      "name": "Product Parser Agent",
+      "description": "Accepts a product URL, visits the page, extracts product name, current price, image URL, retailer name, and sale status. Returns structured product data to be saved to the user's wishlist.",
+      "provider_id": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.1,
+      "top_p": 1,
+      "agent_type": "json",
+      "capabilities": {
+        "image_output": false,
+        "voice": false,
+        "file_output": false
+      },
+      "tools": [],
+      "trigger": "user_input"
+    },
+    {
+      "agent_id": "6998ad37367af243ce7162a1",
+      "name": "Price Monitor Agent",
+      "description": "Checks all active tracked product URLs for current prices, compares against each item's stored price and target threshold, and flags items with meaningful price drops or active sales. Outputs a list of deal alerts.",
+      "provider_id": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.1,
+      "top_p": 1,
+      "agent_type": "json",
+      "capabilities": {
+        "image_output": false,
+        "voice": false,
+        "file_output": false
+      },
+      "tools": [],
+      "trigger": "scheduled",
+      "schedule": {
+        "schedule_id": "6998ad3e399dfadeac37d304",
+        "cron_expression": "0 */6 * * *",
+        "timezone": "America/New_York",
+        "message": "Check all tracked product URLs for price changes and deal alerts. Compare current prices against stored prices and target thresholds. Return alerts for any meaningful price drops or items below target price."
+      }
+    }
+  ]
+}
